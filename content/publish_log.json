@@ -164,6 +164,12 @@
       "attempts": 0,
       "published": null,
       "failures": []
+    },
+    "2026-11-29": {
+      "target_hour": 17,
+      "attempts": 0,
+      "published": null,
+      "failures": []
     }
   },
   "used_topics": [
