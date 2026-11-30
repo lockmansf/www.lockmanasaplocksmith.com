@@ -1,5 +1,29 @@
 [
   {
+    "slug": "lockman-exit-alarm-electric-strike",
+    "title": "Exit Alarm Bar and Electric Strike in San Francisco",
+    "description": "Lockman wires an alarmed exit bar and fits an electric strike on a commercial back door in San Francisco, from the power box to the frame.",
+    "category": "locksmith-know-how",
+    "published_at": "2026-11-30T11:27:53-08:00",
+    "source_drive_ids": [
+      "104BRGat94y_tnNcpn5wHTPcwLOQQ_uJJ",
+      "1pC3XFwk-xRLQhNdIULf1RcqH5AikxXDT",
+      "1NbLGWmEO88bI65DT4VsO9qSJ59rlYvTP",
+      "1cyAfmF5qc-ZBFlWix5PmbGcF89qEGcvj",
+      "1o8t5_JaiwU0L74HXMM19D9akixL5WEFX",
+      "1fF2isiu-Y4x3_eav3p2tx6-K8I6zMc0G"
+    ],
+    "style": {
+      "look": "documentary on-the-job (real photos, handheld drift, quick flash cuts, neutral grade, film grain)",
+      "background": "concrete day (light grey textured concrete, daylight)",
+      "music_mood": "upbeat (original, driving pulse)",
+      "transitions": "quick flash cuts",
+      "caption_style": "bold uppercase lower-third, black text on yellow bar with LOCKMAN tag strip"
+    },
+    "narration": "Ever wonder what makes an exit door sound the alarm? I'm Lockman, wiring one up at a San Francisco business. Power box first, then I open the alarm bar and connect it. The bar goes on, and an electric strike sits in the frame. Lockman ASAP Locksmith. Call four one five, eight oh six, seven three four three.",
+    "draft": true
+  },
+  {
     "slug": "lockman-vintage-door-lock-upgrade",
     "title": "Old Mortise Lock to New Knob Lock in San Francisco",
     "description": "Lockman swaps a worn brass mortise lock on a classic San Francisco door for a new knob lock, latch and strike plate.",
