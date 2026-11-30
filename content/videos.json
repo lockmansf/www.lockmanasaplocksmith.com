@@ -21,7 +21,8 @@
       "caption_style": "bold uppercase lower-third, black text on yellow bar with LOCKMAN tag strip"
     },
     "narration": "Ever wonder what makes an exit door sound the alarm? I'm Lockman, wiring one up at a San Francisco business. Power box first, then I open the alarm bar and connect it. The bar goes on, and an electric strike sits in the frame. Lockman ASAP Locksmith. Call four one five, eight oh six, seven three four three.",
-    "draft": true
+    "draft": true,
+    "narrated": true
   },
   {
     "slug": "lockman-vintage-door-lock-upgrade",
