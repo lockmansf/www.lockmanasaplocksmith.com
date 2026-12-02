@@ -170,6 +170,12 @@
       "attempts": 1,
       "published": "why-your-deadbolt-is-hard-to-turn-and-what-to-do",
       "failures": []
+    },
+    "2026-12-02": {
+      "target_hour": 20,
+      "attempts": 0,
+      "published": null,
+      "failures": []
     }
   },
   "used_topics": [
