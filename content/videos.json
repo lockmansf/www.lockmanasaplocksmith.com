@@ -22,7 +22,11 @@
     },
     "narration": "I'm Lockman. Doors that mean business need a locksmith who does too. A key switch opened up, a double gate latch, a slide bolt, an old strike, an exit bar. Lockman ASAP Locksmith. Call four one five, eight oh six, seven three four three.",
     "narrated": true,
-    "buffer": {}
+    "buffer": {
+      "6aeaf86de29c69a1715a5c7d": "6b10733168e736b820b9ef75",
+      "6aeaf81fe29c69a1715a5984": "6b10733c68e736b820b9f526",
+      "6aeaf771e29c69a1715a52ad": "6b107347045a888b91a66a1b"
+    }
   },
   {
     "slug": "lockman-exit-alarm-electric-strike",
