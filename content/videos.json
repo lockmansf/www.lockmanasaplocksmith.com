@@ -21,7 +21,8 @@
       "caption_style": "kinetic pop, bold white uppercase word-by-word, center with dark outline"
     },
     "narration": "I'm Lockman. Doors that mean business need a locksmith who does too. A key switch opened up, a double gate latch, a slide bolt, an old strike, an exit bar. Lockman ASAP Locksmith. Call four one five, eight oh six, seven three four three.",
-    "draft": true
+    "draft": true,
+    "narrated": true
   },
   {
     "slug": "lockman-exit-alarm-electric-strike",
