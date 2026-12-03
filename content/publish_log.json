@@ -176,6 +176,12 @@
       "attempts": 0,
       "published": null,
       "failures": []
+    },
+    "2026-12-03": {
+      "target_hour": 8,
+      "attempts": 1,
+      "published": "the-power-of-your-honest-review-for-local-trades",
+      "failures": []
     }
   },
   "used_topics": [
@@ -193,6 +199,7 @@
     "What to do with a broken key piece stuck in your lock",
     "Caring for locks on Victorian and Edwardian doors in San Francisco",
     "Lost your keys? A checklist for staying secure",
-    "Why your deadbolt is hard to turn and what it means"
+    "Why your deadbolt is hard to turn and what it means",
+    "Why your honest online review matters more than you think for small local businesses (written for customers, never asking for reviews for a specific business)"
   ]
 }
