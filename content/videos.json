@@ -1,5 +1,28 @@
 [
   {
+    "slug": "lockman-poolside-glass-door-lock",
+    "title": "Poolside Glass Door Lock in San Francisco",
+    "description": "Lockman works on the lever, mortise lock and strike of a glass terrace door beside a rooftop pool in San Francisco, then tests the key and handle.",
+    "category": "doors-home-locks",
+    "published_at": "2026-12-04T11:28:53-08:00",
+    "source_drive_ids": [
+      "1RoRJl9zPppTk_UuewfQ37MzlJlNn-dns",
+      "1fMvllXVYCwhj3wIYdCamRaAsGPlOQuiB",
+      "1GBFePYeEcWebN_HTudH4kMyDFXXkxJ4y",
+      "1cH9BowU22PvaSLtndfLI36pJTbAisFfF",
+      "18wzejQMsjah8U5cIfHVqf7mcLMqfPBEg"
+    ],
+    "style": {
+      "look": "cinematic real-photo (slow eased push/pan, warm grade, soft light leaks, film grain, vignette)",
+      "background": "fog morning (soft grey SF fog drifting, daylight)",
+      "music_mood": "epic (original, cinematic build)",
+      "transitions": "blur dissolves",
+      "caption_style": "clean lower-left, white sans on dark plate with yellow accent bar"
+    },
+    "narration": "Sun on the water, a rooftop pool in San Francisco, and a glass door with a lock that needs attention. I check the lever, open up the lock in the door edge, line up the strike in the frame, then test the key and handle until it all feels right. Lockman ASAP Locksmith. Call four one five, eight oh six, seven three four three.",
+    "draft": true
+  },
+  {
     "slug": "lockman-commercial-door-hardware-reel",
     "title": "Commercial Door Hardware in San Francisco, Fast",
     "description": "A quick reel of Lockman's commercial work in San Francisco: a key switch box, a double gate latch, a slide bolt, an old strike and a steel-door exit bar.",
