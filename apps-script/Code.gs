@@ -16,7 +16,8 @@ var BUSINESS = {
   name: 'Lockman ASAP Locksmith Inc',
   license: 'LCO 8611',
   phone: '(415) 806-7343',
-  email: 'billinglockman@gmail.com',
+  email: 'info@lockmanasaplocksmith.com',       // public email shown to customers
+  ownerEmail: 'billinglockman@gmail.com',      // owner copies of work orders / invoices
   site: 'https://lockmanasaplocksmith.com',
   review: 'https://g.page/r/CQihC5bClvdNEBM/review',
   city: 'San Francisco, CA'
@@ -191,7 +192,7 @@ function sign(req) {
   writeRow(found.r, j);
 
   var subject = 'Work order ' + j.id + ' signed - ' + j.job_type + ' - ' + j.customer_name;
-  MailApp.sendEmail({ to: BUSINESS.email, subject: subject, body: 'Signed work order attached.\nJob folder: ' + j.folder_url,
+  MailApp.sendEmail({ to: BUSINESS.ownerEmail, subject: subject, body: 'Signed work order attached.\nJob folder: ' + j.folder_url,
     attachments: [pdf.getAs('application/pdf')] });
   if (j.email) {
     MailApp.sendEmail({ to: j.email, subject: 'Your work order with ' + BUSINESS.name, name: BUSINESS.name, replyTo: BUSINESS.email,
@@ -228,7 +229,7 @@ function finish(req) {
         '\n\nHappy with the service? A quick Google review helps us a lot:\n' + BUSINESS.review + '\n\nThank you!\n' + BUSINESS.name + '\n' + BUSINESS.phone,
       attachments: [pdf.getAs('application/pdf')] });
   }
-  MailApp.sendEmail({ to: BUSINESS.email, subject: 'Invoice ' + j.id + ' ' + money(j.final_price) + (j.paid ? ' PAID' : ''),
+  MailApp.sendEmail({ to: BUSINESS.ownerEmail, subject: 'Invoice ' + j.id + ' ' + money(j.final_price) + (j.paid ? ' PAID' : ''),
     body: 'Invoice attached.', attachments: [pdf.getAs('application/pdf')] });
   return { ok: true, id: j.id, status: j.status, emailed: !!(j.email && req.send_email !== false) };
 }
