@@ -182,6 +182,12 @@
       "attempts": 1,
       "published": "the-power-of-your-honest-review-for-local-trades",
       "failures": []
+    },
+    "2026-12-06": {
+      "target_hour": 19,
+      "attempts": 0,
+      "published": null,
+      "failures": []
     }
   },
   "used_topics": [
