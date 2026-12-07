@@ -154,6 +154,9 @@ def run(force_now=False, dry_run=False, now=None):
     now = now or dt.datetime.now(ZoneInfo(acfg["timezone"]))
     log = common.load_log()
     every = int(acfg.get("publish_every_days", 1))
+    if not force_now and common.is_shabbat(now):
+        print("Shabbat: nothing is published until Saturday night.")
+        return 0
     gap = days_since_last_article(log, now.date())
     if not force_now and every > 1 and gap is not None and gap < every \
             and not log["days"].get(now.date().isoformat(), {}).get("published"):

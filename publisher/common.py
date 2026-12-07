@@ -97,3 +97,24 @@ def similarity(a_text, b_text):
     if not a or not b:
         return 0.0
     return len(a & b) / len(a | b)
+
+
+# ------------------------------------------------------------------ Shabbat: nothing is published
+# The owner is closed for Shabbat. Same window as his real business hours:
+#   winter (standard time): Friday 2 PM  -> Saturday 6 PM  (San Francisco time)
+#   summer (daylight time): Friday 4 PM  -> Saturday 9 PM
+# Articles, social posts and videos wait and go out after the window ends.
+SF_TZ = "America/Los_Angeles"
+
+
+def is_shabbat(now=None):
+    import datetime as dt
+    from zoneinfo import ZoneInfo
+    now = (now or dt.datetime.now(ZoneInfo(SF_TZ))).astimezone(ZoneInfo(SF_TZ))
+    summer = bool(now.dst())
+    start_h, end_h = (16, 21) if summer else (14, 18)
+    if now.weekday() == 4:  # Friday
+        return now.hour >= start_h
+    if now.weekday() == 5:  # Saturday
+        return now.hour < end_h
+    return False

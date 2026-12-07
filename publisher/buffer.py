@@ -144,6 +144,9 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
+    if not args.check and common.is_shabbat():
+        print("Shabbat: videos wait until Saturday night.")
+        return 0
     try:
         chs = channels()
     except BufferError as ex:

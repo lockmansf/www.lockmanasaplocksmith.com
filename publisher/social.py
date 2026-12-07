@@ -135,6 +135,9 @@ def run(force_now=False, dry_run=False, now=None):
         return 0
 
     last = log["posts"][-1]["at"] if log["posts"] else None
+    if not force_now and common.is_shabbat(now):
+        print("Shabbat: no social post until Saturday night.")
+        return 0
     if not force_now:
         if last and now - dt.datetime.fromisoformat(last) < dt.timedelta(days=scfg["every_days"]):
             print(f"Last social post {last}; next one after {scfg['every_days']} days")

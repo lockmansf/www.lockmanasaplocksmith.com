@@ -4,6 +4,9 @@ on:
   workflow_run:
     workflows: ["Publish and deploy"]
     types: [completed]
+  schedule:
+    - cron: "30 3 * * 0"   # Saturday 7:30 PM winter: post videos held over Shabbat
+    - cron: "30 4 * * 0"   # Saturday 9:30 PM summer
   workflow_dispatch:
     inputs:
       task:
@@ -21,7 +24,7 @@ concurrency:
 
 jobs:
   buffer:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -38,7 +41,7 @@ jobs:
         run: python3 -m publisher.buffer --check
 
       - name: Post new videos to Instagram, TikTok and YouTube
-        if: github.event_name == 'workflow_run' || inputs.task == 'post'
+        if: github.event_name == 'workflow_run' || github.event_name == 'schedule' || inputs.task == 'post'
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
         run: |
