@@ -232,13 +232,13 @@
     "category": "cars-car-keys",
     "published_at": "2026-12-07T01:00:00-08:00",
     "source_drive_ids": [],
-    "draft": true,
     "wide": true,
     "style": {
       "format": "quiz",
       "background": "night-bokeh",
       "music": "upbeat"
-    }
+    },
+    "buffer": {}
   },
   {
     "slug": "lockman-tip-sticky-lock-winter",
@@ -247,12 +247,12 @@
     "category": "tips-advice",
     "published_at": "2026-12-07T01:00:00-08:00",
     "source_drive_ids": [],
-    "draft": true,
     "wide": true,
     "style": {
       "format": "typewriter",
       "background": "steel-dusk",
       "music": "chill"
-    }
+    },
+    "buffer": {}
   }
 ]
