@@ -39,18 +39,20 @@ jobs:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: python3 -m publisher.narrate --check
 
-      - name: Add the voice-over to new videos
+      - name: Add the voice-over and make wide (16:9) versions
         if: github.event_name == 'push' || inputs.task == 'narrate'
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           GH_TOKEN: ${{ github.token }}  # bot commits don't start the deploy, so it is started below
         run: |
           python3 -m publisher.narrate
+          pip install --quiet numpy pillow scipy
+          python3 -m publisher.widen
           git config user.name "lockman-bot"
           git config user.email "lockman-bot@users.noreply.github.com"
           git add content/videos.json assets/videos
           if ! git diff --cached --quiet; then
-            git commit -m "Videos: add Lockman voice-over"
+            git commit -m "Videos: voice-over and wide versions"
             git pull --rebase && git push
             gh workflow run site.yml --ref main -f task=publish
           fi

@@ -168,17 +168,21 @@ def main():
             continue
         state = v.get("buffer") if isinstance(v.get("buffer"), dict) else {}
         url = f"{cfg['site_url']}/assets/videos/{v['slug']}.mp4"
-        for c in chs:
-            done = state.get(c["id"], "")
+        targets = [(c, c["id"], url) for c in chs]
+        wide_file = common.ROOT / "assets" / "videos" / f"{v['slug']}-wide.mp4"
+        if v.get("wide") and wide_file.exists():  # regular (16:9) YouTube video as well as the Short
+            targets += [(c, c["id"] + ":wide", url.replace(".mp4", "-wide.mp4")) for c in chs if c["service"] == "youtube"]
+        for c, key, vurl in targets:
+            done = state.get(key, "")
             if done and not done.startswith("error"):
                 continue
             if done.count("error") >= 3:  # tried 3 times, stop
                 continue
             try:
-                state[c["id"]] = post(v, c, url, args.dry_run)
-                print(f"Posted '{v['slug']}' to {c['service']}")
+                state[key] = post(v, c, vurl, args.dry_run)
+                print(f"Posted '{v['slug']}' to {c['service']}" + (" (wide)" if key.endswith(":wide") else ""))
             except BufferError as ex:
-                state[c["id"]] = (done + " | " if done else "") + f"error: {str(ex)[:200]}"
+                state[key] = (done + " | " if done else "") + f"error: {str(ex)[:200]}"
                 print(f"FAILED '{v['slug']}' on {c['service']}: {ex}")
             changed = True
         v["buffer"] = state

@@ -224,5 +224,35 @@
       "6aeaf81fe29c69a1715a5984": "6aed0a88dbada656bedb1734",
       "6aeaf771e29c69a1715a52ad": "6aed0a9586fe9b837959d142"
     }
+  },
+  {
+    "slug": "lockman-quiz-car-lockout-coat-hanger",
+    "title": "Locksmith Quiz: Locked Out of Your Car?",
+    "description": "Locked out of your car? One of these is a bad idea. Can you spot it before the timer runs out?",
+    "category": "cars-car-keys",
+    "published_at": "2026-12-07T01:00:00-08:00",
+    "source_drive_ids": [],
+    "draft": true,
+    "wide": true,
+    "style": {
+      "format": "quiz",
+      "background": "night-bokeh",
+      "music": "upbeat"
+    }
+  },
+  {
+    "slug": "lockman-tip-sticky-lock-winter",
+    "title": "Locksmith Tip: Sticky Lock in Winter",
+    "description": "Key won't turn in the cold? Don't force it. Here's the simple fix.",
+    "category": "tips-advice",
+    "published_at": "2026-12-07T01:00:00-08:00",
+    "source_drive_ids": [],
+    "draft": true,
+    "wide": true,
+    "style": {
+      "format": "typewriter",
+      "background": "steel-dusk",
+      "music": "chill"
+    }
   }
 ]
