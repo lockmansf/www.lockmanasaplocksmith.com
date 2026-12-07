@@ -1,5 +1,31 @@
 [
   {
+    "slug": "lockman-office-keypad-lever-upgrade",
+    "title": "Old Knob to Keypad Lever Lock in San Francisco",
+    "description": "Before and after: Lockman swaps an old knob and deadbolt for a keypad lever lock on an interior door in San Francisco, with a key as backup.",
+    "category": "doors-home-locks",
+    "published_at": "2026-12-07T11:28:25-08:00",
+    "source_drive_ids": [
+      "16E6_F5ZsMttNImxnEyfU6kkF9az84qLT",
+      "1xck3Km3XQnKCbaypaIfZWwVYJUhu66UP",
+      "1osk2uK9H9XNF0cyjTmiheWRiBBS-b-8B",
+      "13BlOpmhagoC7RIyM7JZmhF2d-jrsLwED",
+      "1tl8HSSHyd4TRaE0YL_5MsUpeLDTGaLGj",
+      "1jgLj9PT9aEDnwY5v_APJ6TnOfSDySYrY"
+    ],
+    "style": {
+      "format": "photo",
+      "look": "before/after reveal (real photo pairs, sliding wipe with split line, BEFORE/AFTER tags, clean grade, light film grain)",
+      "background": "blurred job photo (soft defocused door scene)",
+      "music_mood": "acoustic (original, warm plucked guitar feel)",
+      "transitions": "sliding wipes",
+      "caption_style": "mono typewriter label, top-left, dark plate with yellow bar; BEFORE/AFTER tags below it"
+    },
+    "narration": "Old knob and deadbolt? Time for a keypad lever. I'm Lockman. Old hardware out, new latch in, and this door now opens with a code, with a key as backup. Lockman ASAP Locksmith. Call four one five, eight oh six, seven three four three.",
+    "wide": true,
+    "draft": true
+  },
+  {
     "slug": "lockman-poolside-glass-door-lock",
     "title": "Poolside Glass Door Lock in San Francisco",
     "description": "Lockman works on the lever, mortise lock and strike of a glass terrace door beside a rooftop pool in San Francisco, then tests the key and handle.",

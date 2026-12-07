@@ -402,10 +402,11 @@ def make(out, images, captions=(), look="cinematic", background_name="blurred-ph
             dd.rectangle((cut - 4, 0, cut + 4, H), fill=(255, 255, 255, 255))
         dd = ImageDraw.Draw(img)
         f = font("inter-black", 54)
+        ty = 500 if style == "mono-top" else 220  # keep the tags clear of a top caption plate
         if p < 0.98:
-            dd.text((60, 220), "BEFORE", font=f, fill=(255, 255, 255), stroke_width=4, stroke_fill=(0, 0, 0))
+            dd.text((60, ty), "BEFORE", font=f, fill=(255, 255, 255), stroke_width=4, stroke_fill=(0, 0, 0))
         if p > 0.02:
-            dd.text((W - 60 - dd.textlength("AFTER", font=f), 220), "AFTER", font=f, fill=YELLOW, stroke_width=4, stroke_fill=(0, 0, 0))
+            dd.text((W - 60 - dd.textlength("AFTER", font=f), ty), "AFTER", font=f, fill=YELLOW, stroke_width=4, stroke_fill=(0, 0, 0))
         return img, (captions[b_i] if p > 0.5 and b_i < len(captions) else (captions[a_i] if a_i < len(captions) else ""))
 
     def main_frame(t):
