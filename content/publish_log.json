@@ -188,6 +188,12 @@
       "attempts": 0,
       "published": null,
       "failures": []
+    },
+    "2026-12-07": {
+      "target_hour": 11,
+      "attempts": 0,
+      "published": null,
+      "failures": []
     }
   },
   "used_topics": [
