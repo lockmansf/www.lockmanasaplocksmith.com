@@ -127,6 +127,16 @@ def post(video, channel, video_url, dry_run=False):
     raise BufferError(res.get("message", "unknown error"))
 
 
+def is_live(url):
+    """True when the file is already on the live site (the deploy can lag behind the repo)."""
+    try:
+        req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "lockman-site/1.0"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return r.status == 200
+    except (urllib.error.URLError, OSError):
+        return False
+
+
 def due(video):
     state = video.get("buffer")
     if video.get("draft"):
@@ -170,7 +180,7 @@ def main():
         url = f"{cfg['site_url']}/assets/videos/{v['slug']}.mp4"
         targets = [(c, c["id"], url) for c in chs]
         wide_file = common.ROOT / "assets" / "videos" / f"{v['slug']}-wide.mp4"
-        if v.get("wide") and wide_file.exists():  # regular (16:9) YouTube video as well as the Short
+        if v.get("wide") and wide_file.exists() and is_live(url.replace(".mp4", "-wide.mp4")):  # regular (16:9) YouTube video as well as the Short
             targets += [(c, c["id"] + ":wide", url.replace(".mp4", "-wide.mp4")) for c in chs if c["service"] == "youtube"]
         for c, key, vurl in targets:
             done = state.get(key, "")
