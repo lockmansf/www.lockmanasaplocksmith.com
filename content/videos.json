@@ -23,7 +23,8 @@
     },
     "narration": "Old knob and deadbolt? Time for a keypad lever. I'm Lockman. Old hardware out, new latch in, and this door now opens with a code, with a key as backup. Lockman ASAP Locksmith. Call four one five, eight oh six, seven three four three.",
     "wide": true,
-    "draft": true
+    "draft": true,
+    "narrated": true
   },
   {
     "slug": "lockman-poolside-glass-door-lock",
