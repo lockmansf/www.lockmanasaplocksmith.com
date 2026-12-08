@@ -267,7 +267,8 @@
     "buffer": {
       "6aeaf86de29c69a1715a5c7d": "6b1670504b7237c4734ed11d",
       "6aeaf81fe29c69a1715a5984": "6b167052935e81f7e1d01a0f",
-      "6aeaf771e29c69a1715a52ad": "6b16705db8051195c8791cd6"
+      "6aeaf771e29c69a1715a52ad": "6b16705db8051195c8791cd6",
+      "6aeaf86de29c69a1715a5c7d:wide": "error: Invalid post: Video must be vertical or square for YouTube Shorts."
     }
   },
   {
@@ -286,7 +287,8 @@
     "buffer": {
       "6aeaf86de29c69a1715a5c7d": "6b167067f226a71ffc404e7e",
       "6aeaf81fe29c69a1715a5984": "6b16706a935e81f7e1d023b8",
-      "6aeaf771e29c69a1715a52ad": "6b167074d3041c206f7d13bc"
+      "6aeaf771e29c69a1715a52ad": "6b167074d3041c206f7d13bc",
+      "6aeaf86de29c69a1715a5c7d:wide": "error: Invalid post: Video must be vertical or square for YouTube Shorts."
     }
   }
 ]
