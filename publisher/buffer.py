@@ -196,6 +196,9 @@ def main():
                 state[key] = post(v, c, vurl, args.dry_run)
                 print(f"Posted '{v['slug']}' to {c['service']}" + (" (wide)" if key.endswith(":wide") else ""))
             except BufferError as ex:
+                if "maximum number of posts" in str(ex):  # daily limit (YouTube: 3/day): try again on a later run
+                    print(f"Daily limit on {c['service']}, '{v['slug']}' waits for tomorrow")
+                    continue
                 state[key] = (done + " | " if done else "") + f"error: {str(ex)[:200]}"
                 print(f"FAILED '{v['slug']}' on {c['service']}: {ex}")
             changed = True
