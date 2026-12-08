@@ -79,6 +79,9 @@ def channels():
     return out
 
 
+POST_WIDE = False  # Buffer refuses 16:9 for YouTube ("must be vertical or square for YouTube Shorts")
+
+
 def caption(video, service):
     title = video["title"]
     desc = video.get("description", "")
@@ -180,7 +183,8 @@ def main():
         url = f"{cfg['site_url']}/assets/videos/{v['slug']}.mp4"
         targets = [(c, c["id"], url) for c in chs]
         wide_file = common.ROOT / "assets" / "videos" / f"{v['slug']}-wide.mp4"
-        if v.get("wide") and wide_file.exists() and is_live(url.replace(".mp4", "-wide.mp4")):  # regular (16:9) YouTube video as well as the Short
+        # Buffer only posts YouTube Shorts (vertical); a regular 16:9 upload needs the YouTube API directly.
+        if POST_WIDE and v.get("wide") and wide_file.exists() and is_live(url.replace(".mp4", "-wide.mp4")):  # regular (16:9) YouTube video as well as the Short
             targets += [(c, c["id"] + ":wide", url.replace(".mp4", "-wide.mp4")) for c in chs if c["service"] == "youtube"]
         for c, key, vurl in targets:
             done = state.get(key, "")
