@@ -1,5 +1,24 @@
 [
   {
+    "slug": "lockman-rekey-quiz",
+    "title": "Locksmith Quiz: What Does Rekeying Change?",
+    "description": "A quick San Francisco locksmith quiz: when you rekey a lock, what actually changes? Take ten seconds, then see the answer.",
+    "category": "tips-advice",
+    "published_at": "2026-12-09T11:30:00-08:00",
+    "source_drive_ids": [],
+    "style": {
+      "format": "quiz",
+      "look": "locksmith quiz (question card, 3 answers, 10-second ticking ring countdown, green reveal)",
+      "background": "brushed steel at dusk (blue-grey, moving light sweep)",
+      "music_mood": "chill (original, soft electric piano)",
+      "transitions": "eased slide-ins and color reveal",
+      "caption_style": "big white centered question, yellow pill badge, dark answer cards with yellow outlines"
+    },
+    "narration": "Quick quiz from Lockman! When a locksmith rekeys your lock, what actually gets changed? The whole lock, the pins inside, or just the handle? You've got ten seconds. Lockman ASAP Locksmith. Call four one five, eight oh six, seven three four three.",
+    "wide": true,
+    "draft": true
+  },
+  {
     "slug": "lockman-office-keypad-lever-upgrade",
     "title": "Old Knob to Keypad Lever Lock in San Francisco",
     "description": "Before and after: Lockman swaps an old knob and deadbolt for a keypad lever lock on an interior door in San Francisco, with a key as backup.",
