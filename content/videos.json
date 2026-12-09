@@ -16,7 +16,8 @@
     },
     "narration": "Quick quiz from Lockman! When a locksmith rekeys your lock, what actually gets changed? The whole lock, the pins inside, or just the handle? You've got ten seconds. Lockman ASAP Locksmith. Call four one five, eight oh six, seven three four three.",
     "wide": true,
-    "draft": true
+    "draft": true,
+    "narrated": true
   },
   {
     "slug": "lockman-office-keypad-lever-upgrade",
