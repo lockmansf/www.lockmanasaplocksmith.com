@@ -194,6 +194,12 @@
       "attempts": 1,
       "published": "sf-renter-s-guide-can-you-change-your-apartment-locks",
       "failures": []
+    },
+    "2026-12-10": {
+      "target_hour": 10,
+      "attempts": 0,
+      "published": null,
+      "failures": []
     }
   },
   "used_topics": [
