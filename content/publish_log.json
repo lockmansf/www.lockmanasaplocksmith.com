@@ -197,8 +197,8 @@
     },
     "2026-12-10": {
       "target_hour": 10,
-      "attempts": 0,
-      "published": null,
+      "attempts": 1,
+      "published": "easy-yearly-maintenance-for-longer-lasting-door-locks",
       "failures": []
     }
   },
@@ -219,6 +219,7 @@
     "Lost your keys? A checklist for staying secure",
     "Why your deadbolt is hard to turn and what it means",
     "Why your honest online review matters more than you think for small local businesses (written for customers, never asking for reviews for a specific business)",
-    "Apartment lock rules: what renters in San Francisco should know before changing a lock"
+    "Apartment lock rules: what renters in San Francisco should know before changing a lock",
+    "How to make your door lock last longer: simple yearly maintenance"
   ]
 }
