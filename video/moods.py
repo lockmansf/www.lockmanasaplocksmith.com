@@ -1,7 +1,8 @@
 """Original background music in several moods, rendered offline with numpy (no samples, no network).
 
 Moods: epic (the site's Lockman theme), chill (lo-fi electric piano), acoustic (plucked guitar),
-upbeat (bright pop groove), trance (pumping supersaw + arpeggio). Every mood is a variation built
+upbeat (bright pop groove), trance (pumping supersaw + arpeggio), noir (late-night jazz trio:
+walking bass, brushed swing drums, vibraphone). Every mood is a variation built
 around the same Lockman motif (D - F - A - G), so the brand sound stays recognizable.
 
     render(mood, total_seconds, path=None, sfx=None) -> float mono mix (and a stereo wav at path)
@@ -14,7 +15,7 @@ from scipy.signal import fftconvolve, lfilter
 from video import theme
 
 SR = 44100
-MOODS = ("epic", "chill", "acoustic", "upbeat", "trance")
+MOODS = ("epic", "chill", "acoustic", "upbeat", "trance", "noir")
 MOTIF = [62, 65, 69, 67]  # D4 F4 A4 G4 - the Lockman motif
 
 
@@ -239,12 +240,65 @@ def _trance(total, rng):
     return reverb(pad, 2.5, amount=0.4) * pump + reverb(arp, 1.2, amount=0.35) * pump + drums
 
 
+def vibes(f, dur, vel=0.1):
+    """Vibraphone-like bell tone with motor tremolo."""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    tone = np.sin(2 * np.pi * f * t) + 0.25 * np.sin(2 * np.pi * f * 4 * t) * np.exp(-t * 9)
+    trem = 1 - 0.28 * (0.5 + 0.5 * np.sin(2 * np.pi * 5.2 * t))
+    return tone * trem * np.exp(-t * 1.6) * vel
+
+
+def brush(rng, dur, vel=0.05):
+    """Brushed snare: a short swish of filtered noise."""
+    n = int(dur * SR)
+    env = np.sin(np.pi * np.linspace(0, 1, n)) ** 2
+    return lowpass(highpass(rng.uniform(-1, 1, n), 1500), 7000) * env * vel
+
+
+def ride(rng, vel=0.05):
+    n = int(0.9 * SR)
+    t = np.arange(n) / SR
+    metal = sum(np.sin(2 * np.pi * f * t) for f in (3100, 4270, 5330, 6810))
+    return highpass(metal * 0.15 + rng.uniform(-1, 1, n) * 0.5, 3000) * np.exp(-t * 4.5) * vel
+
+
+def _noir(total, rng):
+    bpm = 92
+    beat = 60 / bpm
+    sw = beat * 0.66  # swung second eighth
+    n = int((total + 3) * SR)
+    keys, bass, drums = np.zeros(n), np.zeros(n), np.zeros(n)
+    prog = [[50, 60, 65, 69, 76], [43, 59, 65, 69, 74], [48, 59, 64, 67, 71], [45, 55, 61, 64, 67]]  # Dm9 G13 Cmaj7 A7b9-ish
+    walks = [[38, 41, 45, 47], [43, 47, 50, 49], [48, 47, 45, 43], [45, 44, 43, 40]]
+    bar = 4 * beat
+    for b in range(int(total / bar) + 2):
+        t0 = b * bar
+        ch = prog[b % 4]
+        for q, m in enumerate(walks[b % 4]):  # walking upright bass
+            place(bass, lowpass(pluck(hz(m), beat * 0.95, 0.5, rng, bright=0.15), 700), t0 + q * beat + rng.uniform(0, 0.01))
+        for k, m in enumerate(ch[1:]):  # comping: chord on 1, anticipated stab on the "and" of 2
+            place(keys, epiano(hz(m), beat * 1.4, 0.07), t0 + k * 0.012)
+            place(keys, epiano(hz(m), beat * 0.6, 0.045), t0 + beat + sw + k * 0.01)
+        if b % 2 == 1:  # the Lockman motif on vibes
+            for k, m in enumerate(MOTIF):
+                place(keys, vibes(hz(m + 12), beat * 1.6, 0.06), t0 + k * beat)
+        for q in range(4):
+            place(drums, ride(rng, 0.05), t0 + q * beat)
+            if q in (1, 3):
+                place(drums, ride(rng, 0.035), t0 + q * beat + sw)
+                place(drums, brush(rng, beat * 0.5, 0.06), t0 + q * beat)
+        place(drums, kick(0.25), t0)
+    keys = reverb(lowpass(keys, 4200), 2.2, amount=0.35)
+    return keys + bass * 0.9 + drums + crackle(n, rng, 0.006)
+
+
 def render(mood, total, path=None, sfx=None, fade_in=0.8, fade_out=2.2):
     mood = mood if mood in MOODS else "epic"
     if mood == "epic":
         return theme.render_theme(total, str(path) if path else None, sfx)
     rng = np.random.default_rng(11)
-    mix = {"chill": _chill, "acoustic": _acoustic, "upbeat": _upbeat, "trance": _trance}[mood](total, rng)
+    mix = {"chill": _chill, "acoustic": _acoustic, "upbeat": _upbeat, "trance": _trance, "noir": _noir}[mood](total, rng)
     end = int(total * SR)
     mix = mix[:end]
     mix = highpass(mix, 30)

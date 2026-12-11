@@ -1,5 +1,31 @@
 [
   {
+    "slug": "lockman-storefront-mortise-lock-swap",
+    "title": "Storefront Mortise Lock Swap in San Francisco",
+    "description": "Up close: Lockman replaces a worn storefront mortise lock with a new brass mortise lock and knob on a San Francisco shop door.",
+    "category": "locksmith-know-how",
+    "published_at": "2026-12-11T11:28:00-08:00",
+    "source_drive_ids": [
+      "1I64f5iBoNLXgMQTBLw-G5375XFdsT6vm",
+      "1ZGYxnIxBCp3kKcjWu4_vJZou5Hd9q-xP",
+      "1B17hOEN8Fck7whzHB0ZOJdORUExQiUdJ",
+      "1Z2wAWrJ4xyuIIeKkqJbhL5D3B-5mRqya",
+      "11V0BGhjgFxQ2OjwspBJJiVqBmw--toKj",
+      "1HJG4bxoRQyKNl_hArxZJyCp0U_b8rGAI"
+    ],
+    "style": {
+      "format": "photo",
+      "look": "macro close-up detail (real photos, slow creeping zoom toward lock parts, warm brass grade, film grain, vignette)",
+      "background": "golden sunset gradient (purple to orange glow) on the end card",
+      "music_mood": "noir (original late-night jazz trio: walking bass, brushed swing drums, vibraphone Lockman motif)",
+      "transitions": "focus-pull blur dissolves",
+      "caption_style": "bold uppercase lower-third, black text on yellow bar with LOCKMAN tag strip"
+    },
+    "narration": "This storefront lock had seen better days. Worn handle, loose plate, and a shop that deserved better. I'm Lockman, and here's how I fixed it. Off came the old mortise plate. I cleaned out the pocket in the door, then fitted a brand new brass mortise lock, set clean into the edge. Now it turns smooth and locks solid. Lockman ASAP Locksmith. Call four one five, eight oh six, seven three four three.",
+    "wide": true,
+    "draft": true
+  },
+  {
     "slug": "lockman-rekey-quiz",
     "title": "Locksmith Quiz: What Does Rekeying Change?",
     "description": "A quick San Francisco locksmith quiz: when you rekey a lock, what actually changes? Take ten seconds, then see the answer.",
