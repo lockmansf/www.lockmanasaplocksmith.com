@@ -200,6 +200,12 @@
       "attempts": 1,
       "published": "easy-yearly-maintenance-for-longer-lasting-door-locks",
       "failures": []
+    },
+    "2026-12-13": {
+      "target_hour": 14,
+      "attempts": 0,
+      "published": null,
+      "failures": []
     }
   },
   "used_topics": [
