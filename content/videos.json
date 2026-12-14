@@ -16,7 +16,8 @@
     },
     "narration": "Lockman here. Spare key under the mat? Burglars check there first. Trust a neighbor or a locked key box instead. Lockman ASAP Locksmith. Call four one five, eight oh six, seven three four three.",
     "wide": true,
-    "draft": true
+    "draft": true,
+    "narrated": true
   },
   {
     "slug": "lockman-storefront-mortise-lock-swap",
