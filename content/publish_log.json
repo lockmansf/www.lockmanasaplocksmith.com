@@ -203,8 +203,8 @@
     },
     "2026-12-13": {
       "target_hour": 14,
-      "attempts": 0,
-      "published": null,
+      "attempts": 1,
+      "published": "how-online-reviews-help-local-businesses-keep-prices-fair",
       "failures": []
     }
   },
@@ -226,6 +226,7 @@
     "Why your deadbolt is hard to turn and what it means",
     "Why your honest online review matters more than you think for small local businesses (written for customers, never asking for reviews for a specific business)",
     "Apartment lock rules: what renters in San Francisco should know before changing a lock",
-    "How to make your door lock last longer: simple yearly maintenance"
+    "How to make your door lock last longer: simple yearly maintenance",
+    "How customer reviews help local service businesses spend less on advertising and keep prices fair (educational, no review requests)"
   ]
 }
