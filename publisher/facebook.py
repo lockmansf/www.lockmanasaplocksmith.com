@@ -3,7 +3,8 @@
 Free, direct (no Buffer): Meta Graph API with a Page access token that never expires
 (made 2026-12-13 from a long-lived user token of the app "Lockman asap locksmith").
 Reads content/videos.json; the result is saved on the video as "facebook": post id or "error: ...".
-Skipped: drafts, "facebook": "hold", and videos published before START unless given "facebook": "" to release them.
+Skipped: drafts and "facebook": "hold". Videos published before START (already posted to the other networks)
+are the backlog: at most ONE backlog video a day, oldest first (owner's yes 2026-12-13).
 The video file must already be live on the site (Facebook downloads it from the URL), so this runs after deploy.
 
 Needs one secret: FB_PAGE_TOKEN.
@@ -93,13 +94,25 @@ def post_reel(video, video_url, dry_run=False):
     return vid
 
 
+def today():
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    return datetime.now(ZoneInfo("America/Los_Angeles")).strftime("%Y-%m-%d")
+
+
 def due(video):
     state = video.get("facebook")
-    if video.get("draft") or state == "hold":
+    if video.get("draft") or state == "hold" or video.get("buffer") == "hold":
         return False
     if state is None:
         return video.get("published_at", "") >= START
     return not state or (state.startswith("error") and state.count("error") < 3)
+
+
+def backlog(video):
+    """Old approved video (already on the other networks) not yet on Facebook."""
+    return (video.get("facebook") is None and not video.get("draft")
+            and isinstance(video.get("buffer"), dict) and video.get("published_at", "") < START)
 
 
 def main():
@@ -121,13 +134,17 @@ def main():
     cfg = common.load_config()
     videos = json.loads(VIDEOS_FILE.read_text(encoding="utf-8")) if VIDEOS_FILE.exists() else []
     changed = False
-    for v in videos:
-        if not due(v):
-            continue
+    day = today()
+    queue = [v for v in videos if due(v)]
+    if not any(v.get("facebook_at") == day for v in videos):  # one backlog video a day
+        old = sorted((v for v in videos if backlog(v)), key=lambda v: v.get("published_at", ""))
+        queue += old[:1]
+    for v in queue:
         url = f"{cfg['site_url']}/assets/videos/{v['slug']}.mp4"
         prev = v.get("facebook") or ""
         try:
             v["facebook"] = post_reel(v, url, args.dry_run)
+            v["facebook_at"] = day
             print(f"Posted '{v['slug']}' to Facebook")
         except FacebookError as ex:
             v["facebook"] = (prev + " | " if prev else "") + f"error: {str(ex)[:200]}"
