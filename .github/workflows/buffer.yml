@@ -12,7 +12,7 @@ on:
       task:
         description: "What to run"
         type: choice
-        options: [check, post]
+        options: [check, post, facebook-check]
         default: check
 
 permissions:
@@ -40,12 +40,20 @@ jobs:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
         run: python3 -m publisher.buffer --check
 
+      - name: Check the Facebook Page token (posts nothing)
+        if: github.event_name == 'workflow_dispatch' && inputs.task == 'facebook-check'
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: python3 -m publisher.facebook --check
+
       - name: Post new videos to Instagram, TikTok and YouTube
         if: github.event_name == 'workflow_run' || github.event_name == 'schedule' || inputs.task == 'post'
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
         run: |
-          python3 -m publisher.buffer
+          python3 -m publisher.buffer || true
+          python3 -m publisher.facebook || true
           git config user.name "lockman-bot"
           git config user.email "lockman-bot@users.noreply.github.com"
           git add content/videos.json
