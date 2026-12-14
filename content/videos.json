@@ -1,5 +1,24 @@
 [
   {
+    "slug": "lockman-tip-spare-key-hiding",
+    "title": "Locksmith Tip: Where Not to Hide Your Spare Key",
+    "description": "San Francisco locksmith tip: the doormat and the flower pot are the first places a burglar checks. Here's a safer home for your spare key.",
+    "category": "tips-advice",
+    "published_at": "2026-12-14T11:35:00-08:00",
+    "source_drive_ids": [],
+    "style": {
+      "format": "typewriter",
+      "look": "typewriter tip (letter-by-letter mono text on cream card, blinking cursor, yellow LOCKSMITH TIP badge)",
+      "background": "concrete-day (light grey textured concrete, daylight)",
+      "music_mood": "upbeat (original, driving pulse)",
+      "transitions": "type-on reveal, then fade to logo end card",
+      "caption_style": "dark monospace typewriter text on cream rounded card, centered"
+    },
+    "narration": "Lockman here. Spare key under the mat? Burglars check there first. Trust a neighbor or a locked key box instead. Lockman ASAP Locksmith. Call four one five, eight oh six, seven three four three.",
+    "wide": true,
+    "draft": true
+  },
+  {
     "slug": "lockman-storefront-mortise-lock-swap",
     "title": "Storefront Mortise Lock Swap in San Francisco",
     "description": "Up close: Lockman replaces a worn storefront mortise lock with a new brass mortise lock and knob on a San Francisco shop door.",
