@@ -72,9 +72,13 @@
   ],
   "topic": "What a licensed California locksmith must show you (and why it protects you)",
   "published_at": "2026-11-10T12:53:25-08:00",
-  "status": "published",
+  "status": "removed",
   "originality": {
     "checked_at": "2026-11-23T03:30-08:00",
     "result": "No matching text found online"
+  },
+  "removed": {
+    "at": "2026-12-14T23:56-08:00",
+    "reason": "Similar text found online: https://artieslockandkey.com/2026/05/emergency-lockout-services-what-to-expect-and-how-to-prepare/ (16 words, 5%)"
   }
 }

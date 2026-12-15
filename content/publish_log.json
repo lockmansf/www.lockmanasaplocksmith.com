@@ -227,6 +227,16 @@
     "Why your honest online review matters more than you think for small local businesses (written for customers, never asking for reviews for a specific business)",
     "Apartment lock rules: what renters in San Francisco should know before changing a lock",
     "How to make your door lock last longer: simple yearly maintenance",
-    "How customer reviews help local service businesses spend less on advertising and keep prices fair (educational, no review requests)"
+    "How customer reviews help local service businesses spend less on advertising and keep prices fair (educational, no review requests)",
+    "Spare key ideas that are safer than hiding one under the mat"
+  ],
+  "replacements": [
+    {
+      "at": "2026-12-14T23:56-08:00",
+      "target_hour": 23,
+      "attempts": 1,
+      "published": "smart-spare-key-ideas-safer-than-hiding-one-under-the-mat",
+      "failures": []
+    }
   ]
 }
