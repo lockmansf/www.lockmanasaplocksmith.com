@@ -307,7 +307,9 @@
       "6aeaf86de29c69a1715a5c7d": "6aee2a1f229bf05daf062415",
       "6aeaf81fe29c69a1715a5984": "6aee2a22d6bbae6fa1418822",
       "6aeaf771e29c69a1715a52ad": "6aee2a2cd6bbae6fa1418976"
-    }
+    },
+    "facebook": "1528162832525439",
+    "facebook_at": "2026-12-14"
   },
   {
     "slug": "lockman-rescues-dog-locked-in-car",
@@ -321,7 +323,8 @@
       "6aeaf81fe29c69a1715a5984": "6aed0a64dbada656bedae455",
       "6aeaf771e29c69a1715a52ad": "6aed0a6f07f945cca927a01e"
     },
-    "facebook": "error: HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+    "facebook": "1700272884967229",
+    "facebook_at": "2026-12-14"
   },
   {
     "slug": "lockman-pier-39-and-chinatown",
