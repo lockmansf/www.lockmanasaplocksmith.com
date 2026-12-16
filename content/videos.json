@@ -23,7 +23,8 @@
     },
     "narration": "An old gate can learn new tricks. I'm Lockman, and this metal gate is getting a smart lock. First, the bolt hole in the edge. Next, a clean bore through the metal. Inside, an easy thumb turn. Outside, a touch keypad. One old gate, one smart way in. Lockman ASAP Locksmith. Call four one five, eight oh six, seven three four three.",
     "wide": true,
-    "draft": true
+    "draft": true,
+    "narrated": true
   },
   {
     "slug": "lockman-tip-spare-key-hiding",
