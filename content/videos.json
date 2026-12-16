@@ -1,5 +1,31 @@
 [
   {
+    "slug": "lockman-metal-gate-smart-lock",
+    "title": "Smart Lock on a Metal Gate in San Francisco",
+    "description": "On the job with Lockman: a touch-keypad smart lock goes onto an old metal gate in San Francisco, from the unboxed parts to the finished fit.",
+    "category": "doors-home-locks",
+    "published_at": "2026-12-16T11:26:10-08:00",
+    "source_drive_ids": [
+      "1fNsyLNAY-p5Z-ItaxE52Mw4Sg84_n2B6",
+      "1SqdjX7nOeHNSygZGocQNXOL49SGDpy6j",
+      "1wLhckL8rndb0rKnB3MSLuaWV3PtqWVhj",
+      "1hCN6AJHUfmHd0kCDSzsOp9ByQih5v5UV",
+      "11wY3nfI_ZYj81HCwzDDU5fpTMOOA8Mjn",
+      "1Nla8TrA2EfFL6torcfJUt9vXWvWzoPv3"
+    ],
+    "style": {
+      "format": "photo",
+      "look": "documentary on-the-job (real photos, handheld drift, neutral grade, film grain)",
+      "background": "night bokeh (dark navy with drifting colored city-light bokeh)",
+      "music_mood": "trance (original, pulsing arps)",
+      "transitions": "quick flash cuts",
+      "caption_style": "kinetic pop, bold white uppercase word-by-word, lower center with dark outline"
+    },
+    "narration": "An old gate can learn new tricks. I'm Lockman, and this metal gate is getting a smart lock. First, the bolt hole in the edge. Next, a clean bore through the metal. Inside, an easy thumb turn. Outside, a touch keypad. One old gate, one smart way in. Lockman ASAP Locksmith. Call four one five, eight oh six, seven three four three.",
+    "wide": true,
+    "draft": true
+  },
+  {
     "slug": "lockman-tip-spare-key-hiding",
     "title": "Locksmith Tip: Where Not to Hide Your Spare Key",
     "description": "San Francisco locksmith tip: the doormat and the flower pot are the first places a burglar checks. Here's a safer home for your spare key.",
