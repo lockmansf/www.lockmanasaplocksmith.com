@@ -209,8 +209,8 @@
     },
     "2026-12-16": {
       "target_hour": 12,
-      "attempts": 0,
-      "published": null,
+      "attempts": 1,
+      "published": "what-happens-when-a-mobile-locksmith-arrives-at-your-sf-door",
       "failures": []
     }
   },
@@ -234,7 +234,8 @@
     "Apartment lock rules: what renters in San Francisco should know before changing a lock",
     "How to make your door lock last longer: simple yearly maintenance",
     "How customer reviews help local service businesses spend less on advertising and keep prices fair (educational, no review requests)",
-    "Spare key ideas that are safer than hiding one under the mat"
+    "Spare key ideas that are safer than hiding one under the mat",
+    "What to expect when a locksmith arrives for a lockout"
   ],
   "replacements": [
     {
