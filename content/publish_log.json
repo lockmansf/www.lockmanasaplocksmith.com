@@ -206,6 +206,12 @@
       "attempts": 1,
       "published": "how-online-reviews-help-local-businesses-keep-prices-fair",
       "failures": []
+    },
+    "2026-12-16": {
+      "target_hour": 12,
+      "attempts": 0,
+      "published": null,
+      "failures": []
     }
   },
   "used_topics": [
