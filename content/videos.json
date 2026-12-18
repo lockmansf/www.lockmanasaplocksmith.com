@@ -1,5 +1,24 @@
 [
   {
+    "slug": "lockman-quiz-strike-plate-screws",
+    "title": "Locksmith Quiz: Which Screws Help Stop a Kick-In?",
+    "description": "A San Francisco locksmith quiz about the smallest part of your front door's security: the strike plate screws. Pick your answer before the bolt slides shut.",
+    "category": "tips-advice",
+    "published_at": "2026-12-18T11:27:37-08:00",
+    "source_drive_ids": [],
+    "style": {
+      "format": "quiz",
+      "look": "bolt quiz (bright layout, cut-through door view, a brass deadbolt slides shut as the 10-second countdown, long screws drive into the stud)",
+      "background": "fog morning (soft grey SF fog drifting, daylight)",
+      "music_mood": "epic (original, cinematic build)",
+      "transitions": "wrong answers drop away, right answer slides up, cross-fade to a blue end card",
+      "caption_style": "left-aligned bold navy text on light, white pill answers with navy letter circles"
+    },
+    "narration": "One kick. Would your front door hold? I'm Lockman. Which screws belong in the strike plate: short brass, any old screws, or three-inch steel? You've got ten seconds. Lockman ASAP Locksmith. Call four one five, eight oh six, seven three four three.",
+    "wide": true,
+    "draft": true
+  },
+  {
     "slug": "lockman-metal-gate-smart-lock",
     "title": "Smart Lock on a Metal Gate in San Francisco",
     "description": "On the job with Lockman: a touch-keypad smart lock goes onto an old metal gate in San Francisco, from the unboxed parts to the finished fit.",

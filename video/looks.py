@@ -303,8 +303,8 @@ def hook_text(img, hook, p, style):
     img.alpha_composite(lay)
 
 
-def outro(t, bg_name, photo, style):
-    img = background(bg_name, 3 + t, photo)
+def outro(t, bg_name, photo, style, plate=None):
+    img = plate if plate is not None else background(bg_name, 3 + t, photo)
     logo = Image.open(ASSETS / "img/logo-full-600.webp").convert("RGBA")
     k = ease(seg(t, 0.0, 0.8))
     lw = int(560 * (0.92 + 0.08 * k))

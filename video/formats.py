@@ -9,6 +9,7 @@
 Usage:
   python3 -m video.formats quiz out.mp4 --question "..." --answer "A text" --answer "B text" --answer "C text" \
         --correct 2 --explain "..." [--photo job.jpg] [--background night-bokeh] [--music-mood upbeat]
+        [--look bolt [--screws]]      # bright look: a deadbolt slides shut as the countdown
   python3 -m video.formats typewriter out.mp4 --title "Locksmith Tip" --text "..." [--photo job.jpg] \
         [--background steel-dusk] [--music-mood chill]
   python3 -m video.formats wide in.mp4 [out.mp4]     # default out: in-wide.mp4
@@ -22,7 +23,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-from video import looks, moods, music
+from video import looks, moods, music, quiz_bolt
 
 W, H, FPS = looks.W, looks.H, looks.FPS
 YELLOW = looks.YELLOW
@@ -31,14 +32,14 @@ WHITE = (255, 255, 255)
 OUTRO = 4.0
 
 
-def _encode(out, total, frame, sfx_events, mood):
+def _encode(out, total, frame, sfx_events, mood, crf=21):
     sfx = np.zeros(int((total + 1) * music.SR))
     for maker, at, vol in sfx_events:
         music.add(sfx, maker() * vol, at)
     wav = Path(out).with_suffix(".wav")
     moods.render(mood, total, wav, sfx)
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
-           "-i", "-", "-i", str(wav), "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
+           "-i", "-", "-i", str(wav), "-c:v", "libx264", "-preset", "veryfast", "-crf", str(crf), "-maxrate", "10M", "-bufsize", "20M", "-pix_fmt", "yuv420p",
            "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out)]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     poster = None
@@ -92,9 +93,12 @@ def _badge(img, text, y, k):
 
 
 # ------------------------------------------------------------------ quiz
-def quiz(out, question, answers, correct, explain, photo=None, bg="night-bokeh", mood="upbeat"):
+def quiz(out, question, answers, correct, explain, photo=None, bg="night-bokeh", mood="upbeat",
+         look="ring", screws=False):
     assert 2 <= len(answers) <= 4 and 1 <= correct <= len(answers)
     plate = _plate(bg, photo)
+    if look == "bolt":
+        return quiz_bolt.quiz(out, question, answers, correct, explain, bg, mood, _encode, plate, screws)
     T_Q, T_COUNT, T_REVEAL = 2.4, 10.0, 4.6
     t_count0 = T_Q + 1.2
     t_reveal0 = t_count0 + T_COUNT
@@ -250,6 +254,9 @@ if __name__ == "__main__":
     q.add_argument("--photo")
     q.add_argument("--background", default="night-bokeh", choices=looks.BACKGROUNDS)
     q.add_argument("--music-mood", default="upbeat", choices=moods.MOODS)
+    q.add_argument("--look", default="ring", choices=("ring", "bolt"),
+                   help="ring = dark cards + countdown ring; bolt = light, a deadbolt slides shut as the countdown")
+    q.add_argument("--screws", action="store_true", help="bolt look: long screws drive into the stud on the reveal")
     tw = sub.add_parser("typewriter")
     tw.add_argument("out")
     tw.add_argument("--title", default="Locksmith Tip")
@@ -262,7 +269,8 @@ if __name__ == "__main__":
     wd.add_argument("out", nargs="?")
     a = ap.parse_args()
     if a.kind == "quiz":
-        print(quiz(a.out, a.question, a.answer, a.correct, a.explain, a.photo, a.background, a.music_mood))
+        print(quiz(a.out, a.question, a.answer, a.correct, a.explain, a.photo, a.background, a.music_mood,
+                   a.look, a.screws))
     elif a.kind == "typewriter":
         print(typewriter(a.out, a.title, a.text, a.photo, a.background, a.music_mood))
     else:
