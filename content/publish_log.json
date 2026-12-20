@@ -212,6 +212,12 @@
       "attempts": 1,
       "published": "what-happens-when-a-mobile-locksmith-arrives-at-your-sf-door",
       "failures": []
+    },
+    "2026-12-19": {
+      "target_hour": 15,
+      "attempts": 1,
+      "published": "how-to-write-helpful-reviews-for-home-service-trades",
+      "failures": []
     }
   },
   "used_topics": [
@@ -235,7 +241,8 @@
     "How to make your door lock last longer: simple yearly maintenance",
     "How customer reviews help local service businesses spend less on advertising and keep prices fair (educational, no review requests)",
     "Spare key ideas that are safer than hiding one under the mat",
-    "What to expect when a locksmith arrives for a lockout"
+    "What to expect when a locksmith arrives for a lockout",
+    "How to write a helpful, honest review of a home service: what details actually help your neighbors (educational, no review requests)"
   ],
   "replacements": [
     {
