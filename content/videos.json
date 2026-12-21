@@ -1,5 +1,31 @@
 [
   {
+    "slug": "lockman-wrought-iron-garden-gate",
+    "title": "Wrought Iron Garden Gate Lock in San Francisco",
+    "description": "A wrought iron garden gate that looks like art and still locks like it should: Lockman shows the keyed lever, the latch and the touch readers at a San Francisco home.",
+    "category": "doors-home-locks",
+    "published_at": "2026-12-21T11:31:13-08:00",
+    "source_drive_ids": [
+      "1Fcu2_RDjbhrCTDUPIB7vqxLVgqmEfmd0",
+      "1UQ3zt9WFlADrEq9qigOSuSA8So8eViGn",
+      "1iGJcuFYa2f2dJVInAmq0ri8xJJP--S-1",
+      "1P7aaz4Ejb7xjVwJkpP-c3gpcvTzAIOuD",
+      "1MbIHUxX3yQwRJM6Nad7oE541zh3czsUM",
+      "1p_h6luT8wIU830V0YbrXvHUtIfPjW14M"
+    ],
+    "style": {
+      "format": "photo",
+      "look": "cinematic real-photo (slow eased push/pan, warm grade, soft light leaks, film grain, vignette; opens on a photo easing into focus)",
+      "background": "blurred job photo (dark, soft gate and hydrangeas)",
+      "music_mood": "acoustic (original, warm plucked guitar feel)",
+      "transitions": "blur dissolves",
+      "caption_style": "cream serif film subtitles, lower center with soft dark shade"
+    },
+    "narration": "Some gates look like they belong in a museum. This one still has to lock. I'm Lockman. Iron leaves, iron flowers, and right in the middle, a keyed lever with a solid latch. From inside, one easy push. A touch reader at the gate, another at the door, and matte black hardware to match. Beauty, meet security. Lockman ASAP Locksmith. Call four one five, eight oh six, seven three four three.",
+    "wide": true,
+    "draft": true
+  },
+  {
     "slug": "lockman-quiz-strike-plate-screws",
     "title": "Locksmith Quiz: Which Screws Help Stop a Kick-In?",
     "description": "A San Francisco locksmith quiz about the smallest part of your front door's security: the strike plate screws. Pick your answer before the bolt slides shut.",

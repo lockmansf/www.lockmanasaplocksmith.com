@@ -339,7 +339,8 @@ def make(out, images, captions=(), look="cinematic", background_name="blurred-ph
     focus = list(focus or [])
     focus += [(0.5, 0.5)] * (len(srcs) - len(focus))
     fin = Finisher(cfg["grade"], cfg["grain"])
-    bg_static = background(background_name, 0, srcs[0])
+    plate_photo = srcs[opener] if opener is not None else srcs[0]  # photo behind the opening and end card
+    bg_static = background(background_name, 0, plate_photo)
 
     moves = []
     for i, s in enumerate(srcs):
@@ -432,12 +433,18 @@ def make(out, images, captions=(), look="cinematic", background_name="blurred-ph
                 if r > 0.3:
                     img = img.filter(ImageFilter.GaussianBlur(r))
                 img.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, int(90 * (1 - seg(p, 0.6, 1))))))
+            elif opener is not None and not small[op]:  # open on a real photo easing into focus
+                img = view(srcs[op], *focus[op], min(max_zoom(srcs[op]), 1.12 - 0.08 * ease(p)))
+                r = 26 * (1 - ease(seg(p, 0.0, 0.7)))
+                if r > 0.3:
+                    img = img.filter(ImageFilter.GaussianBlur(r))
+                img.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, 95)))
             else:
-                img = background(background_name, t, srcs[0])
+                img = background(background_name, t, plate_photo)
             hook_text(img, hook, p, style)
             return img
         if t >= end_start:
-            return outro(t - end_start, background_name, srcs[0], style)
+            return outro(t - end_start, background_name, plate_photo, style)
         img = main_frame(t)
         k = int((t - intro) // shot)
         local = t - intro - k * shot
@@ -462,7 +469,7 @@ def make(out, images, captions=(), look="cinematic", background_name="blurred-ph
                 base.paste(img.crop((0, 0, cut, H)), (0, 0))
                 img = base
         if t > end_start - 0.5:  # fade into the end card
-            img = Image.blend(img, outro(0, background_name, srcs[0], style), seg(t, end_start - 0.5, end_start))
+            img = Image.blend(img, outro(0, background_name, plate_photo, style), seg(t, end_start - 0.5, end_start))
         return img
 
     # sound: original music in the chosen mood + soft transition sounds

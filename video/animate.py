@@ -179,7 +179,7 @@ if __name__ == "__main__":
     ap.add_argument("--caption-style", default=None, choices=looks.CAPTION_STYLES)
     ap.add_argument("--hook", default=None, help='opening text, lines separated by "|"')
     ap.add_argument("--focus", action="append", default=[], help="per image: X,Y of the detail to move toward (0..1)")
-    ap.add_argument("--opener", type=int, default=None, help="macro look: index of the image used for the opening close-up")
+    ap.add_argument("--opener", type=int, default=None, help="index of the image used for the opening close-up")
     a = ap.parse_args()
     if a.look == "comic":
         print(make(a.out, a.images, a.caption))
