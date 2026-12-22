@@ -218,6 +218,12 @@
       "attempts": 1,
       "published": "how-to-write-helpful-reviews-for-home-service-trades",
       "failures": []
+    },
+    "2026-12-22": {
+      "target_hour": 17,
+      "attempts": 0,
+      "published": null,
+      "failures": []
     }
   },
   "used_topics": [
