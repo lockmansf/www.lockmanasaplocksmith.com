@@ -1,5 +1,24 @@
 [
   {
+    "slug": "lockman-tip-dead-key-fob",
+    "title": "Locksmith Tip: Car Key Fob Died? Try This First",
+    "description": "San Francisco locksmith tip: most car key fobs hide a metal key inside, so a dead fob battery doesn't have to lock you out of your car.",
+    "category": "cars-car-keys",
+    "published_at": "2026-12-23T11:40:00-08:00",
+    "source_drive_ids": [],
+    "style": {
+      "format": "typewriter",
+      "look": "typewriter tip, glow variant (amber glowing mono text typed on a dark smoked-glass panel with thin amber frame, LOCKMAN // FIELD NOTE header, light film grain)",
+      "background": "steel-dusk (brushed blue-grey steel with a moving light sweep)",
+      "music_mood": "chill (original, soft electric piano)",
+      "transitions": "badge slides in from the left, panel rises, type-on with underscore cursor, fade to logo end card",
+      "caption_style": "amber Anonymous Pro mono with soft glow, left-aligned on dark glass; badge top-left with amber bar"
+    },
+    "narration": "Dead key fob? Most hide a metal key inside. Slide the release, pull it out, open the door. Lockman ASAP Locksmith. Call four one five, eight oh six, seven three four three.",
+    "wide": true,
+    "draft": true
+  },
+  {
     "slug": "lockman-wrought-iron-garden-gate",
     "title": "Wrought Iron Garden Gate Lock in San Francisco",
     "description": "A wrought iron garden gate that looks like art and still locks like it should: Lockman shows the keyed lever, the latch and the touch readers at a San Francisco home.",

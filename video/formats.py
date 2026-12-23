@@ -11,7 +11,7 @@ Usage:
         --correct 2 --explain "..." [--photo job.jpg] [--background night-bokeh] [--music-mood upbeat]
         [--look bolt [--screws]]      # bright look: a deadbolt slides shut as the countdown
   python3 -m video.formats typewriter out.mp4 --title "Locksmith Tip" --text "..." [--photo job.jpg] \
-        [--background steel-dusk] [--music-mood chill]
+        [--background steel-dusk] [--music-mood chill] [--look card|glow]
   python3 -m video.formats wide in.mp4 [out.mp4]     # default out: in-wide.mp4
 """
 import argparse
@@ -179,7 +179,14 @@ def quiz(out, question, answers, correct, explain, photo=None, bg="night-bokeh",
 
 
 # ------------------------------------------------------------------ typewriter tip
-def typewriter(out, title, text, photo=None, bg="steel-dusk", mood="chill", cps=17.0):
+AMBER = (255, 196, 64)
+
+
+def typewriter(out, title, text, photo=None, bg="steel-dusk", mood="chill", cps=17.0, look="card"):
+    """look: card = dark mono text on a cream paper card, centered badge;
+    glow = amber glowing text on a dark smoked-glass panel with a thin amber frame, badge top-left."""
+    if look == "glow":
+        return _typewriter_glow(out, title, text, photo, bg, mood, cps)
     plate = _plate(bg, photo)
     ft = looks.font("mono", 62)
     tmp = ImageDraw.Draw(Image.new("RGB", (10, 10)))
@@ -230,6 +237,81 @@ def typewriter(out, title, text, photo=None, bg="steel-dusk", mood="chill", cps=
     return _encode(out, total, frame, events, mood)
 
 
+def _typewriter_glow(out, title, text, photo, bg, mood, cps):
+    plate = _plate(bg, photo)
+    ft = looks.font("anon", 70)
+    lh = 92
+    tmp = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+    lines = []
+    for para in text.split("\n"):
+        lines += _wrap(tmp, para, ft, W - 260) or [""]
+    full = "\n".join(lines)
+    t0 = 1.6
+    t_typed = t0 + len(full) / cps
+    body = t_typed + 3.0
+    total = body + OUTRO
+    panel_h = 200 + lh * len(lines)
+    top = int((H - panel_h) / 2 + 40)
+    left = 70
+
+    def frame(t):
+        if t >= body:
+            return looks.outro(t - body, bg if bg != "blurred-photo" else "steel-dusk", None, None)
+        img = plate(t).copy()
+        img.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, 90)))
+        k = looks.ease(looks.seg(t, 0.2, 1.1))
+        # badge: slides in from the left, top-left aligned
+        d = ImageDraw.Draw(img)
+        fb = looks.font("inter-black", 56)
+        bw = d.textlength(title.upper(), font=fb) + 70
+        bx = left - (1 - k) * (bw + 80)
+        d.rectangle((bx, top - 150, bx + 14, top - 50), fill=AMBER + (int(255 * k),))
+        d.text((bx + 40, top - 140), title.upper(), font=fb, fill=(255, 255, 255, int(255 * k)))
+        # smoked-glass panel, rises gently
+        py = int(top + (1 - k) * 50)
+        box = (left, py, W - left, py + panel_h)
+        region = img.crop(box).filter(ImageFilter.GaussianBlur(18))
+        img.paste(region, box[:2])
+        glass = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        gd = ImageDraw.Draw(glass)
+        gd.rounded_rectangle(box, 22, fill=(10, 14, 22, int(200 * k)), outline=AMBER + (int(170 * k),), width=3)
+        gd.text((left + 50, py + 34), "LOCKMAN // FIELD NOTE", font=looks.font("anon", 34), fill=AMBER + (int(150 * k),))
+        img.alpha_composite(glass)
+        n = max(0, int((t - t0) * cps))
+        shown = full[:n]
+        txt = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        td = ImageDraw.Draw(txt)
+        y = py + 110
+        for i, line in enumerate(shown.split("\n")):
+            td.text((left + 60, y + i * lh), line, font=ft, fill=AMBER + (255,))
+        if (int(t * 2.5) % 2 == 0) or t < t_typed:  # underscore cursor
+            last = shown.split("\n")[-1]
+            row = shown.count("\n")
+            cx = left + 60 + td.textlength(last, font=ft) + 4
+            td.rectangle((cx, y + row * lh + 66, cx + 36, y + row * lh + 76), fill=AMBER + (255,))
+        img.alpha_composite(txt.filter(ImageFilter.GaussianBlur(9)))  # soft glow
+        img.alpha_composite(txt)
+        if t > t_typed + 0.3:
+            kk = looks.ease(looks.seg(t, t_typed + 0.3, t_typed + 1.0))
+            d = ImageDraw.Draw(img)
+            fp = looks.font("inter-black", 58)
+            msg = "Lockman: (415) 806-7343"
+            d.text((left + 10, py + panel_h + 60 + (1 - kk) * 30), msg, font=fp, fill=(255, 255, 255, int(255 * kk)),
+                   stroke_width=3, stroke_fill=(0, 0, 0, int(255 * kk)))
+        # light film grain
+        g = (np.random.default_rng(int(t * FPS)).integers(0, 22, (H // 4, W // 4), dtype=np.uint8))
+        grain = Image.fromarray(g, "L").resize((W, H), Image.BILINEAR)
+        img.alpha_composite(Image.merge("RGBA", (grain, grain, grain, Image.new("L", (W, H), 14))))
+        return img
+
+    events = []
+    for i, ch in enumerate(full):
+        if ch.strip() and i % 2 == 0:
+            events.append((music.click, t0 + i / cps, 0.3))
+    events.append((music.chime, t_typed + 0.3, 0.7))
+    return _encode(out, total, frame, events, mood, crf=18)
+
+
 # ------------------------------------------------------------------ wide 16:9 version
 def wide(src, out=None):
     src = Path(src)
@@ -264,6 +346,8 @@ if __name__ == "__main__":
     tw.add_argument("--photo")
     tw.add_argument("--background", default="steel-dusk", choices=looks.BACKGROUNDS)
     tw.add_argument("--music-mood", default="chill", choices=moods.MOODS)
+    tw.add_argument("--look", default="card", choices=("card", "glow"),
+                    help="card = cream paper card; glow = amber glowing text on dark smoked glass")
     wd = sub.add_parser("wide")
     wd.add_argument("src")
     wd.add_argument("out", nargs="?")
@@ -272,6 +356,6 @@ if __name__ == "__main__":
         print(quiz(a.out, a.question, a.answer, a.correct, a.explain, a.photo, a.background, a.music_mood,
                    a.look, a.screws))
     elif a.kind == "typewriter":
-        print(typewriter(a.out, a.title, a.text, a.photo, a.background, a.music_mood))
+        print(typewriter(a.out, a.title, a.text, a.photo, a.background, a.music_mood, look=a.look))
     else:
         print(wide(a.src, a.out))

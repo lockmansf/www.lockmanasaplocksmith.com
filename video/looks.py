@@ -40,6 +40,7 @@ def font(name, size):
         "inter-light": "opentype/inter/InterDisplay-Light.otf",
         "mono": "truetype/dejavu/DejaVuSansMono-Bold.ttf",
         "serif": "truetype/dejavu/DejaVuSerif-Bold.ttf",
+        "anon": "truetype/google-fonts/ofl/anonymouspro/AnonymousPro-Bold.ttf",
     }
     for p in (FONTS / paths.get(name, ""), FONTS / "truetype/dejavu/DejaVuSans-Bold.ttf"):
         if p.is_file():
