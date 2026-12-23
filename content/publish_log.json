@@ -221,8 +221,8 @@
     },
     "2026-12-22": {
       "target_hour": 17,
-      "attempts": 0,
-      "published": null,
+      "attempts": 1,
+      "published": "mailbox-lock-problems-broken-keys-and-stuck-locks-in-sf",
       "failures": []
     }
   },
@@ -248,7 +248,8 @@
     "How customer reviews help local service businesses spend less on advertising and keep prices fair (educational, no review requests)",
     "Spare key ideas that are safer than hiding one under the mat",
     "What to expect when a locksmith arrives for a lockout",
-    "How to write a helpful, honest review of a home service: what details actually help your neighbors (educational, no review requests)"
+    "How to write a helpful, honest review of a home service: what details actually help your neighbors (educational, no review requests)",
+    "Mailbox lock problems: broken keys and stuck locks"
   ],
   "replacements": [
     {
