@@ -449,7 +449,9 @@
       "6aeaf81fe29c69a1715a5984": "6b167052935e81f7e1d01a0f",
       "6aeaf771e29c69a1715a52ad": "6b16705db8051195c8791cd6",
       "6aeaf86de29c69a1715a5c7d:wide": "error: Invalid post: Video must be vertical or square for YouTube Shorts."
-    }
+    },
+    "facebook": "2190604374917245",
+    "facebook_at": "2026-12-23"
   },
   {
     "slug": "lockman-tip-sticky-lock-winter",
