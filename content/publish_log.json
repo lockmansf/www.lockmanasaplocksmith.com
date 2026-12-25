@@ -224,6 +224,12 @@
       "attempts": 1,
       "published": "mailbox-lock-problems-broken-keys-and-stuck-locks-in-sf",
       "failures": []
+    },
+    "2026-12-25": {
+      "target_hour": 15,
+      "attempts": 0,
+      "published": null,
+      "failures": []
     }
   },
   "used_topics": [
