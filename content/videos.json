@@ -23,7 +23,8 @@
     },
     "narration": "Old lock out. New lock in. I'm Lockman. Tired rim lock, gone. Keypad smart lock on this San Francisco gate, with a key backup. Lockman ASAP Locksmith. Call four one five, eight oh six, seven three four three.",
     "wide": true,
-    "draft": true
+    "draft": true,
+    "narrated": true
   },
   {
     "slug": "lockman-tip-dead-key-fob",
