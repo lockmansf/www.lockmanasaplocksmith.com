@@ -1,5 +1,31 @@
 [
   {
+    "slug": "lockman-gate-keypad-before-after",
+    "title": "Mesh Gate: Old Lock Out, Keypad In – San Francisco",
+    "description": "A tired rim lock on a San Francisco mesh security gate gets swapped for a keypad smart lock with a key backup, shown before and after.",
+    "category": "doors-home-locks",
+    "published_at": "2026-12-25T11:40:00-08:00",
+    "source_drive_ids": [
+      "1caVtUVMxq9LERZ1MqAHspn3CyuB09E2e",
+      "1a588KC0Cp0CiQQFCzAA8lt41eWGihGul",
+      "1TdHH1Ztad1EJauGjEDehmB1RoqdPA0M1",
+      "1z_NLcwezirq6hbdaNKmPvep1MpBx3Acn",
+      "1AfSOG6p0ZBVo4c14dIKVjzv5cIhiBRIh",
+      "1p8oKzVD7FdNpShmQAEAC2395_y6Tyc5W"
+    ],
+    "style": {
+      "format": "photo",
+      "look": "before-after reveal (real photos paired, sliding white wipe with BEFORE/AFTER tags, clean grade, light grain)",
+      "background": "golden-sunset (purple to orange glow) behind the opening plate and end card; night street photos",
+      "music_mood": "noir (original late-night jazz trio)",
+      "transitions": "sliding wipes with a white split line",
+      "caption_style": "clean white sans, lower-left on dark plate with yellow accent bar"
+    },
+    "narration": "Old lock out. New lock in. I'm Lockman. Tired rim lock, gone. Keypad smart lock on this San Francisco gate, with a key backup. Lockman ASAP Locksmith. Call four one five, eight oh six, seven three four three.",
+    "wide": true,
+    "draft": true
+  },
+  {
     "slug": "lockman-tip-dead-key-fob",
     "title": "Locksmith Tip: Car Key Fob Died? Try This First",
     "description": "San Francisco locksmith tip: most car key fobs hide a metal key inside, so a dead fob battery doesn't have to lock you out of your car.",
