@@ -230,6 +230,18 @@
       "attempts": 0,
       "published": null,
       "failures": []
+    },
+    "2026-12-26": {
+      "target_hour": 11,
+      "attempts": 2,
+      "published": "gate-and-garage-side-door-locks-common-city-failures",
+      "failures": [
+        {
+          "at": "2026-12-26T23:13-08:00",
+          "topic": "Gate and garage side-door locks: common failures in city buildings",
+          "reason": "Gemini HTTP 503: b'{\\n  \"error\": {\\n    \"code\": 503,\\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\\n    \"status\": \"UNAVAILABLE\"\\n  }\\n}\\n'"
+        }
+      ]
     }
   },
   "used_topics": [
@@ -255,7 +267,8 @@
     "Spare key ideas that are safer than hiding one under the mat",
     "What to expect when a locksmith arrives for a lockout",
     "How to write a helpful, honest review of a home service: what details actually help your neighbors (educational, no review requests)",
-    "Mailbox lock problems: broken keys and stuck locks"
+    "Mailbox lock problems: broken keys and stuck locks",
+    "Gate and garage side-door locks: common failures in city buildings"
   ],
   "replacements": [
     {
