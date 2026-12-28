@@ -1,5 +1,24 @@
 [
   {
+    "slug": "lockman-quiz-sticky-lock-lube",
+    "title": "Locksmith Quiz: What Fixes a Sticky Lock?",
+    "description": "A quick San Francisco locksmith quiz: your key drags in the lock, so what should go inside it? Guess before the timer runs out.",
+    "category": "tips-advice",
+    "published_at": "2026-12-28T11:40:00-08:00",
+    "source_drive_ids": [],
+    "style": {
+      "format": "quiz",
+      "look": "ring quiz (dark answer cards with yellow outlines, 10-second ticking ring countdown, green check reveal)",
+      "background": "concrete-day (light grey textured concrete, daylight)",
+      "music_mood": "upbeat (original, driving pulse)",
+      "transitions": "answers slide in one by one, wrong answers dim, right answer flips green",
+      "caption_style": "big white centered question with dark outline, yellow LOCKSMITH QUIZ pill, yellow phone line under the explanation"
+    },
+    "narration": "Key dragging in your lock? Let's test you. I'm Lockman. What belongs inside your door lock: cooking oil, dry graphite or PTFE lube, or thick grease? You've got ten seconds. Lockman ASAP Locksmith. Call four one five, eight oh six, seven three four three.",
+    "wide": true,
+    "draft": true
+  },
+  {
     "slug": "lockman-gate-keypad-before-after",
     "title": "Mesh Gate: Old Lock Out, Keypad In – San Francisco",
     "description": "A tired rim lock on a San Francisco mesh security gate gets swapped for a keypad smart lock with a key backup, shown before and after.",
