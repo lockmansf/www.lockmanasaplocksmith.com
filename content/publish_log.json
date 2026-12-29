@@ -242,6 +242,12 @@
           "reason": "Gemini HTTP 503: b'{\\n  \"error\": {\\n    \"code\": 503,\\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\\n    \"status\": \"UNAVAILABLE\"\\n  }\\n}\\n'"
         }
       ]
+    },
+    "2026-12-29": {
+      "target_hour": 17,
+      "attempts": 0,
+      "published": null,
+      "failures": []
     }
   },
   "used_topics": [
