@@ -1,5 +1,31 @@
 [
   {
+    "slug": "lockman-office-electric-lock-closeup",
+    "title": "Office Electric Lock, Up Close – San Francisco",
+    "description": "Close-up details from a San Francisco office door job: card reader, electric mortise lock, tested wiring and a clean connection inside the door.",
+    "category": "locksmith-know-how",
+    "published_at": "2026-12-30T11:40:00-08:00",
+    "source_drive_ids": [
+      "1LCTY4G5HYAyHd-z3_kNsmkHreyMXw0np",
+      "1ZMamz7ULCaOLL_S4edcjoWnnmHfIrLrf",
+      "19UR0r7dXoOXMxUcL3mZJmufxcoQHBO-k",
+      "10P0yXle-V_z2g0PrcUEAkP4WalQ4wbyk",
+      "1lLrwCxG82lwcRNYpkLjJ6U43lmvhXH_w",
+      "1Sc3usZcEtmKasyeKDsVLiIucUV9uQ4a3"
+    ],
+    "style": {
+      "format": "photo",
+      "look": "macro close-up detail (tight crops on wires, connector and lock body, slow eased zooms, film grain, vignette; opens on the connector close-up)",
+      "background": "night-bokeh (dark navy with drifting colored city-light bokeh) on the end card",
+      "music_mood": "trance (original, pulsing arps)",
+      "transitions": "slow zoom dissolves",
+      "caption_style": "bold yellow lower-third bar, black uppercase text with small brand strip"
+    },
+    "narration": "Badge beeps, door stays shut? I'm Lockman. An office door in San Francisco with an electric mortise lock. I laid out every part, tested every wire with the meter, and made a clean new connection inside the door. The lock body went back in, seated tight. Now the reader shows green for the right badge. Lockman ASAP Locksmith. Call four one five, eight oh six, seven three four three.",
+    "wide": true,
+    "draft": true
+  },
+  {
     "slug": "lockman-quiz-sticky-lock-lube",
     "title": "Locksmith Quiz: What Fixes a Sticky Lock?",
     "description": "A quick San Francisco locksmith quiz: your key drags in the lock, so what should go inside it? Guess before the timer runs out.",
