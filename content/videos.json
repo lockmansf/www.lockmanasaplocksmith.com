@@ -23,7 +23,8 @@
     },
     "narration": "Badge beeps, door stays shut? I'm Lockman. An office door in San Francisco with an electric mortise lock. I laid out every part, tested every wire with the meter, and made a clean new connection inside the door. The lock body went back in, seated tight. Now the reader shows green for the right badge. Lockman ASAP Locksmith. Call four one five, eight oh six, seven three four three.",
     "wide": true,
-    "draft": true
+    "draft": true,
+    "narrated": true
   },
   {
     "slug": "lockman-quiz-sticky-lock-lube",
