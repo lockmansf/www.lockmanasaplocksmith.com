@@ -16,8 +16,8 @@
     },
     "narration": "Key dragging in your lock? Let's test you. I'm Lockman. What belongs inside your door lock: cooking oil, dry graphite or PTFE lube, or thick grease? You've got ten seconds. Lockman ASAP Locksmith. Call four one five, eight oh six, seven three four three.",
     "wide": true,
-    "draft": true,
-    "narrated": true
+    "narrated": true,
+    "buffer": {}
   },
   {
     "slug": "lockman-gate-keypad-before-after",
