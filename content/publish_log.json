@@ -245,8 +245,8 @@
     },
     "2026-12-29": {
       "target_hour": 17,
-      "attempts": 0,
-      "published": null,
+      "attempts": 1,
+      "published": "why-recommending-local-sf-trades-helps-your-neighborhood",
       "failures": []
     }
   },
@@ -274,7 +274,8 @@
     "What to expect when a locksmith arrives for a lockout",
     "How to write a helpful, honest review of a home service: what details actually help your neighbors (educational, no review requests)",
     "Mailbox lock problems: broken keys and stuck locks",
-    "Gate and garage side-door locks: common failures in city buildings"
+    "Gate and garage side-door locks: common failures in city buildings",
+    "Why word of mouth and sharing local businesses on social media helps your own neighborhood (educational, no review requests)"
   ],
   "replacements": [
     {
