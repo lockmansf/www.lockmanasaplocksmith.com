@@ -251,8 +251,8 @@
     },
     "2027-01-01": {
       "target_hour": 8,
-      "attempts": 0,
-      "published": null,
+      "attempts": 1,
+      "published": "selecting-the-right-deadbolt-for-your-san-francisco-home",
       "failures": []
     }
   },
@@ -281,7 +281,8 @@
     "How to write a helpful, honest review of a home service: what details actually help your neighbors (educational, no review requests)",
     "Mailbox lock problems: broken keys and stuck locks",
     "Gate and garage side-door locks: common failures in city buildings",
-    "Why word of mouth and sharing local businesses on social media helps your own neighborhood (educational, no review requests)"
+    "Why word of mouth and sharing local businesses on social media helps your own neighborhood (educational, no review requests)",
+    "Choosing a deadbolt for a San Francisco front door"
   ],
   "replacements": [
     {
