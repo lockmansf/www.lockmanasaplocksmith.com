@@ -248,6 +248,12 @@
       "attempts": 1,
       "published": "why-recommending-local-sf-trades-helps-your-neighborhood",
       "failures": []
+    },
+    "2027-01-01": {
+      "target_hour": 8,
+      "attempts": 0,
+      "published": null,
+      "failures": []
     }
   },
   "used_topics": [
